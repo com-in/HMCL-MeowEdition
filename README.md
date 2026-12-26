@@ -49,21 +49,44 @@ java -jar hmcl-meow.jar --dump hmcl/main.docx
 java -jar hmcl-meow.jar demo/HelloWorld.docx
 ```
 
-## 开源协议与 HMCL GPLv3 附加条款
+## 开源协议与各项目授权说明
 
-本程序在 [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html)（`GPL-3.0-or-later`）开源协议下发布，并严格遵守 **Hello Minecraft! Launcher 附加条款**（完整原文见根目录 [LICENSE](LICENSE) 及打包产物 `hmcl-meow.jar` 内的 `/LICENSE`，修改与第三方致谢说明见 [NOTICE](NOTICE)）。
+本仓库整体作为衍生组合作品在 [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html)（`GPL-3.0-or-later`）下发布，并严格遵守 **Hello Minecraft! Launcher 附加条款**（完整原文见根目录 [LICENSE](LICENSE) 及打包产物 `hmcl-meow.jar` 内的 `/LICENSE`，完整版权与修改清单见 [NOTICE](NOTICE)）。
 
-### HMCL 附加条款（依据 GPLv3 第七条）
+由于本仓库整合了多个上游开源项目、资源文件与第三方库，各部分对应的原始授权协议如下表所示：
+
+### 1. 仓库内源码与资源分项目授权
+
+| 仓库路径 / 模块 | 来源项目 | 版权声明 | 协议（SPDX） | 说明 |
+|---|---|---|---|---|
+| `hmcl/*.docx`（15 个启动器模块） | **HMCL-Meow**（基于 [HMCL-dev/HMCL](https://github.com/HMCL-dev/HMCL) 3.18 复刻） | `Copyright (C) 2013-2026 The HMCL Authors`<br>`Copyright (C) 2026 HMCL-Meow Contributors` | `GPL-3.0-or-later WITH AdditionRef-HMCL` | 遵循 GNU GPLv3 及 HMCL 附加条款 |
+| `hmcl/assets/**`（界面图标、壁纸、NBT 图标等） | [HMCL-dev/HMCL](https://github.com/HMCL-dev/HMCL) | `Copyright (C) 2013-2026 The HMCL Authors`（部分第三方加载器/平台徽标版权归各自权利人所有） | `GPL-3.0-or-later WITH AdditionRef-HMCL` | 复用自 HMCL 仓库资源 |
+| `hmcl/svg_theme.docx` 中的矢量图标路径 | HMCL `SVG.java` / [Material Symbols](https://fonts.google.com/icons) / [Lucide](https://lucide.dev) | Google LLC / Lucide Contributors / The HMCL Authors | `Apache-2.0` / `ISC` / `GPL-3.0-or-later WITH AdditionRef-HMCL` | SVG 路径数据来自上游图标集与 HMCL |
+| `src/main/java/org/glavo/meow/**`（解释器核心） | [Glavo/MeowLang](https://github.com/Glavo/MeowLang)（经本仓库修改扩展） | `Copyright (C) 2025 Glavo`<br>`Copyright (C) 2026 HMCL-Meow Contributors` | 原项目 `GPL-3.0-or-later`；组合作品 `GPL-3.0-or-later WITH AdditionRef-HMCL` | 已在源码文件头及 `NOTICE` 标明修改日期（2026-12-18） |
+| `src/main/java/org/glavo/meow/stdlib/**`、`src/test/**` | **HMCL-Meow** 新增运行时标准库与测试 | `Copyright (C) 2026 HMCL-Meow Contributors` | `GPL-3.0-or-later WITH AdditionRef-HMCL` | 随本仓库一并开源 |
+| `demo/HelloWorld.docx` | [Glavo/MeowLang](https://github.com/Glavo/MeowLang) 示例文档 | `Copyright (C) 2025 Glavo` | `CC-BY-SA-4.0`（[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)） | 独立示例文件，保留上游 CC BY-SA 4.0 授权 |
+| `gradle/wrapper/**`、`gradlew`、`gradlew.bat` | [Gradle](https://gradle.org) | `Copyright (C) Gradle Inc.` | `Apache-2.0` | 构建脚本包装器 |
+
+### 2. 第三方依赖库授权（构建与运行时）
+
+| 依赖库 | 项目地址 | 版本 | 协议（SPDX） |
+|---|---|---|---|
+| **MonetFX** | [Glavo/MonetFX](https://github.com/Glavo/MonetFX) | `0.4.0` | `Apache-2.0` |
+| **OpenJFX** (`javafx-base/graphics/controls`) | [OpenJFX](https://openjfx.io) | `23.0.2` | `GPL-2.0-only WITH Classpath-exception-2.0` |
+| **Kala ANSI / Kala Template** | [Glavo/kala-common](https://github.com/Glavo/kala-common) | `0.2.0` | `Apache-2.0` |
+| **Apache POI (`poi-ooxml`)** | [Apache POI](https://poi.apache.org) | `5.4.1` | `Apache-2.0` |
+| **Apache Log4j 2 (`log4j-core`)** | [Apache Log4j](https://logging.apache.org/log4j/) | `2.24.3` | `Apache-2.0` |
+| **Google Gson** | [google/gson](https://github.com/google/gson) | `2.11.0` | `Apache-2.0` |
+| **FlatLaf** | [JFormDesigner/FlatLaf](https://www.formdev.com/flatlaf/) | `3.5.4` | `Apache-2.0` |
+| **JLine 3** | [jline/jline3](https://github.com/jline/jline3) | `3.30.4` | `BSD-3-Clause` |
+| **JUnit 5**（仅测试） | [junit-team/junit5](https://junit.org/junit5/) | `5.10.0` | `EPL-2.0` |
+| **Gradle Shadow Plugin**（仅构建） | [GradleUp/shadow](https://github.com/GradleUp/shadow) | `9.0.0-beta17` | `Apache-2.0` |
+
+### 3. HMCL 附加条款（依据 GPLv3 第七条）
 
 1. **当你分发该程序的修改版本时，你必须以一种合理的方式修改该程序的名称或版本号，以示其与原始版本不同。（依据 GPLv3, 7(c)）**
    - 本项目已将软件名称、窗口标题、关于页标题与启动器品牌显式修改为 **`HMCL-Meow`** / **`Hello Minecraft! Launcher (Meow Edition)`**，版本号修改为 **`3.18.0-meow`**（定义于 `hmcl/config.docx`），并在反馈页与关于页明确标注非官方修改版说明。
 2. **你不得移除该程序所显示的版权声明。（依据 GPLv3, 7(b)）**
    - 本程序完整保留原版 HMCL 显示的版权声明 **`Copyright (C) 2013-2026 The HMCL Authors`**、用户协议链接（`https://docs.hmcl.net/eula/hmcl.html`）、GPL v3 开源声明，并在「关于 → 法律声明」中提供可交互查阅的 `LICENSE` 原文窗口。
-
-### 上游项目与第三方致谢
-
-- **Hello Minecraft! Launcher (HMCL)**（[HMCL-dev/HMCL](https://github.com/HMCL-dev/HMCL)）：`Copyright (C) 2013-2026 The HMCL Authors`，`GPL-3.0-or-later WITH AdditionRef-HMCL`（UI 设计、部分 `hmcl/assets` 图片资源与 SVG 路径）。
-- **MeowLang**（[Glavo/MeowLang](https://github.com/Glavo/MeowLang)）：`Copyright (C) 2025 Glavo`，Java 源码遵循 `GPL-3.0-or-later`，`demo/HelloWorld.docx` 遵循 `CC BY-SA 4.0`。
-- **MonetFX**（[Glavo/MonetFX](https://github.com/Glavo/MonetFX)）：`Copyright (C) 2025 Glavo`，`Apache-2.0`。
 
 本程序按“原样”发布，**不提供任何明示或暗示的担保（NO WARRANTY）**，详见 [LICENSE](LICENSE) 第 15–16 条。

@@ -51,13 +51,57 @@ THIS PROGRAM IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT WITHOUT
 ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS
 FOR A PARTICULAR PURPOSE. SEE THE GNU GENERAL PUBLIC LICENSE FOR MORE DETAILS.
 
-Third-Party Libraries
----------------------
-- OpenJFX (https://openjfx.io) — GPL-2.0 with Classpath Exception
-- MonetFX (https://github.com/Glavo/MonetFX) — Copyright (C) 2025 Glavo, Apache-2.0
-- Apache POI (https://poi.apache.org) — Apache-2.0
-- Gson (https://github.com/google/gson) — Apache-2.0
-- JLine (https://github.com/jline/jline3) — BSD-3-Clause
-- FlatLaf (https://www.formdev.com/flatlaf/) — Apache-2.0
-- Apache Log4j (https://logging.apache.org/log4j/) — Apache-2.0
-- Kala Common / ANSI / Template (https://github.com/Glavo/kala-common) — Apache-2.0
+Per-Component & Upstream Licensing Breakdown
+--------------------------------------------
+This repository combines code and assets from multiple upstream projects.
+Each component retains its original copyright and license as listed below,
+while the combined work as a whole is distributed under
+GPL-3.0-or-later WITH AdditionRef-HMCL (except standalone demo/HelloWorld.docx):
+
+  - hmcl/*.docx
+    Copyright (C) 2013-2026 The HMCL Authors
+    Copyright (C) 2026 HMCL-Meow Contributors
+    License: GPL-3.0-or-later WITH AdditionRef-HMCL
+
+  - hmcl/assets/**
+    Origin: Hello Minecraft! Launcher (https://github.com/HMCL-dev/HMCL)
+    Copyright (C) 2013-2026 The HMCL Authors (third-party loader/platform
+    trademarks and logos remain the property of their respective owners)
+    License: GPL-3.0-or-later WITH AdditionRef-HMCL
+
+  - SVG icon path data in hmcl/svg_theme.docx
+    Origins: HMCL SVG.java, Google Material Symbols (Apache-2.0),
+             Lucide Icons (ISC)
+
+  - src/main/java/org/glavo/meow/** (core interpreter)
+    Origin: Glavo/MeowLang (https://github.com/Glavo/MeowLang)
+    Copyright (C) 2025 Glavo
+    Copyright (C) 2026 HMCL-Meow Contributors
+    Upstream License: GPL-3.0-or-later
+    Combined Work License: GPL-3.0-or-later WITH AdditionRef-HMCL
+
+  - src/main/java/org/glavo/meow/stdlib/**, src/test/**
+    Copyright (C) 2026 HMCL-Meow Contributors
+    License: GPL-3.0-or-later WITH AdditionRef-HMCL
+
+  - demo/HelloWorld.docx
+    Origin: Glavo/MeowLang (https://github.com/Glavo/MeowLang)
+    Copyright (C) 2025 Glavo
+    License: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+
+  - gradle/wrapper/**, gradlew, gradlew.bat
+    Origin: Gradle (https://gradle.org)
+    License: Apache-2.0
+
+Third-Party Libraries (Runtime, Build & Test)
+---------------------------------------------
+- OpenJFX 23.0.2 (https://openjfx.io) — GPL-2.0-only WITH Classpath-exception-2.0
+- MonetFX 0.4.0 (https://github.com/Glavo/MonetFX) — Copyright (C) 2025 Glavo, Apache-2.0
+- Kala ANSI / Kala Template 0.2.0 (https://github.com/Glavo/kala-common) — Apache-2.0
+- Apache POI 5.4.1 (https://poi.apache.org) — Apache-2.0
+- Apache Log4j 2 2.24.3 (https://logging.apache.org/log4j/) — Apache-2.0
+- Google Gson 2.11.0 (https://github.com/google/gson) — Apache-2.0
+- FlatLaf 3.5.4 (https://www.formdev.com/flatlaf/) — Apache-2.0
+- JLine 3 3.30.4 (https://github.com/jline/jline3) — BSD-3-Clause
+- JUnit 5 5.10.0 (https://junit.org/junit5/, test only) — EPL-2.0
+- Gradle Shadow Plugin 9.0.0-beta17 (https://github.com/GradleUp/shadow, build only) — Apache-2.0
