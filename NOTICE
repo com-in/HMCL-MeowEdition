@@ -1,0 +1,63 @@
+HMCL-Meow (Hello Minecraft! Launcher Meow Edition) 3.18.0-meow
+================================================================
+
+Modification Notice (GNU GPLv3 Section 5(a) & Section 7)
+--------------------------------------------------------
+Modified / rewritten date: 2026-12-18
+
+This software ("HMCL-Meow" / "Hello Minecraft! Launcher (Meow Edition)",
+version 3.18.0-meow) is an UNOFFICIAL derivative and MeowLang (.docx)
+re-implementation based on:
+
+  1. Hello Minecraft! Launcher (HMCL) 3.18 development branch
+     Copyright (C) 2013-2026 The HMCL Authors
+     Repository: https://github.com/HMCL-dev/HMCL
+     License: GNU General Public License v3.0 or later with Additional Terms
+              (SPDX: GPL-3.0-or-later WITH AdditionRef-HMCL)
+     Reused/adapted elements: UI layout and design, bundled image assets under
+     hmcl/assets/, SVG icon paths, and CSS theme architecture.
+
+  2. MeowLang
+     Copyright (C) 2025 Glavo
+     Repository: https://github.com/Glavo/MeowLang
+     License: Java runtime source code under GNU GPLv3 (GPL-3.0-or-later);
+              demo/HelloWorld.docx and non-Java assets under CC BY-SA 4.0.
+     Modifications (2026-12-18): Extended runtime standard library and JavaFX /
+     MonetFX bindings to execute HMCL-Meow pure .docx modules.
+
+License & Compliance with HMCL Additional Terms
+-----------------------------------------------
+This entire combined work is licensed under the GNU General Public License
+Version 3 or later together with the Additional Terms for Hello Minecraft!
+Launcher (SPDX: GPL-3.0-or-later WITH AdditionRef-HMCL). See the verbatim
+LICENSE file in the root of this repository (and META-INF/LICENSE inside the
+packaged hmcl-meow.jar).
+
+In compliance with the Additional Terms for Hello Minecraft! Launcher:
+  1. GPLv3 Section 7(c): Both the software name ("HMCL-Meow" /
+     "Hello Minecraft! Launcher (Meow Edition)") and the version number
+     ("3.18.0-meow"), as well as the Minecraft launcher brand ("HMCL-Meow"),
+     have been explicitly changed to distinguish this work from official HMCL
+     releases. Please do NOT report issues caused by HMCL-Meow to the upstream
+     HMCL authors or official channels.
+  2. GPLv3 Section 7(b): The copyright declaration displayed in the software
+     ("Copyright (C) 2013-2026 The HMCL Authors"), EULA reference, and GPL v3
+     open-source notice are preserved intact in the About -> Legal section and
+     startup banner.
+
+No Warranty (GNU GPLv3 Sections 15 & 16)
+----------------------------------------
+THIS PROGRAM IS DISTRIBUTED IN THE HOPE THAT IT WILL BE USEFUL, BUT WITHOUT
+ANY WARRANTY; WITHOUT EVEN THE IMPLIED WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR A PARTICULAR PURPOSE. SEE THE GNU GENERAL PUBLIC LICENSE FOR MORE DETAILS.
+
+Third-Party Libraries
+---------------------
+- OpenJFX (https://openjfx.io) — GPL-2.0 with Classpath Exception
+- MonetFX (https://github.com/Glavo/MonetFX) — Copyright (C) 2025 Glavo, Apache-2.0
+- Apache POI (https://poi.apache.org) — Apache-2.0
+- Gson (https://github.com/google/gson) — Apache-2.0
+- JLine (https://github.com/jline/jline3) — BSD-3-Clause
+- FlatLaf (https://www.formdev.com/flatlaf/) — Apache-2.0
+- Apache Log4j (https://logging.apache.org/log4j/) — Apache-2.0
+- Kala Common / ANSI / Template (https://github.com/Glavo/kala-common) — Apache-2.0

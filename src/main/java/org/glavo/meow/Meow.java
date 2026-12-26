@@ -1,0 +1,152 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (C) 2025 Glavo
+ * SPDX-FileCopyrightText: Copyright (C) 2026 HMCL-Meow Contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later WITH AdditionRef-HMCL
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Modified on 2026-12-18 for HMCL-Meow (Hello Minecraft! Launcher Meow Edition).
+ * Subject to the Additional Terms for Hello Minecraft! Launcher; see LICENSE.
+ */
+package org.glavo.meow;
+
+import org.apache.poi.xwpf.usermodel.UnderlinePatterns;
+import org.apache.poi.xwpf.usermodel.XWPFRun;
+import org.openxmlformats.schemas.wordprocessingml.x2006.main.STHighlightColor;
+
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Set;
+
+public final class Meow {
+    public static final boolean DEBUG = "true".equals(System.getProperty("meow.debug"));
+
+    public static final Set<String> MEOW = Set.of(
+            "meow", "miaou", "miao", "nyan",
+            "にゃん", "야옹", "喵", "喵呜",
+            "мяу", "miyav", "miau", "miauw", "μιάου", "mjau", "nyávog", "म्याऊं", "meong", "mjá", "meo meo",
+            "mjäu", "mjav", "мјау", "mjal", "მიაუ", "myau", "ngiyavuma", "ማው", "maw"
+    );
+
+    public static Meow of(XWPFRun term) {
+        if (term == null) {
+            return null;
+        }
+
+        if (!term.getEmbeddedPictures().isEmpty()) {
+            return null;
+        }
+
+        String text = term.text();
+        if (text != null && MEOW.contains(text.trim().toLowerCase(Locale.ROOT))) {
+            return new Meow(term);
+        } else {
+            return null;
+        }
+    }
+
+    public static Meow builtin(int color, STHighlightColor.Enum highlightColor) {
+        return new Meow(
+                false,
+                UnderlinePatterns.NONE,
+                color,
+                highlightColor,
+                false,
+                null,
+                null
+        );
+    }
+
+    public static int parseColor(String colorStr) {
+        if (colorStr == null || colorStr.isEmpty() || "auto".equalsIgnoreCase(colorStr)) {
+            return 0;
+        }
+        String cleaned = colorStr.startsWith("#") ? colorStr.substring(1) : colorStr;
+        return Integer.parseInt(cleaned, 16);
+    }
+
+    private final String rawName;
+    private final boolean isBracket;
+    private final UnderlinePatterns underline;
+    private final int color;
+    private final STHighlightColor.Enum highlightColor;
+    private final boolean isBold;
+    private final String font;
+    private final Double fontSize;
+
+    public Meow(XWPFRun term) {
+        this.rawName = term.text();
+        this.isBracket = term.isItalic();
+        this.color = parseColor(term.getColor());
+        this.highlightColor = term.getTextHighlightColor();
+        this.isBold = term.isBold();
+        this.underline = term.getUnderline();
+        this.font = term.getFontFamily();
+        this.fontSize = term.getFontSizeAsDouble();
+    }
+
+    public Meow(boolean isBracket, UnderlinePatterns underline, int color, STHighlightColor.Enum highlightColor, boolean isBold, String font, Double fontSize) {
+        this.rawName = "";
+        this.isBracket = isBracket;
+        this.underline = underline;
+        this.color = color;
+        this.highlightColor = highlightColor;
+        this.isBold = isBold;
+        this.font = font;
+        this.fontSize = fontSize;
+    }
+
+    public boolean isBracket() {
+        return isBracket;
+    }
+
+    public UnderlinePatterns getUnderline() {
+        return underline;
+    }
+
+    public int getColor() {
+        return color;
+    }
+
+    public STHighlightColor.Enum getHighlightColor() {
+        return highlightColor;
+    }
+
+    public boolean isBold() {
+        return isBold;
+    }
+
+    public String getFont() {
+        return font;
+    }
+
+    public Double getFontSize() {
+        return fontSize;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(isBracket, color, isBold, highlightColor, underline, font, fontSize);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof Meow that
+               && this.isBracket == that.isBracket
+               && this.color == that.color
+               && this.highlightColor == that.highlightColor
+               && this.isBold == that.isBold
+               && this.underline == that.underline
+               && Objects.equals(this.font, that.font)
+               && Objects.equals(this.fontSize, that.fontSize);
+    }
+
+    @Override
+    public String toString() {
+        return "Meow[%s, isBracket=%s, color=%06X, highlightColor=%s, isBold=%s, underline=%s, font=%s, fontSize=%s]"
+                .formatted(rawName, isBracket, color, highlightColor, isBold, underline, font, fontSize);
+    }
+}
